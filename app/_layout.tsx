@@ -2,6 +2,7 @@ import '@/global.css';
 import { colors } from '@/constants/theme';
 import { useDailyReset } from '@/lib/useDailyReset';
 import { useProfile } from '@/lib/useProfile';
+import { Ionicons } from '@expo/vector-icons';
 import { useFonts } from 'expo-font';
 import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -14,7 +15,9 @@ const RootLayoutContent = () => {
   const { hasHydrated } = useProfile();
   useDailyReset();
 
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
+    // Preload the icon font so icons render on the first frame instead of waiting on a per-icon load.
+    ...Ionicons.font,
     'sans-regular': require('../assets/fonts/PlusJakartaSans-Regular.ttf'),
     'sans-bold': require('../assets/fonts/PlusJakartaSans-Bold.ttf'),
     'sans-semibold': require('../assets/fonts/PlusJakartaSans-SemiBold.ttf'),
@@ -24,12 +27,18 @@ const RootLayoutContent = () => {
   });
 
   useEffect(() => {
-    if (fontsLoaded && hasHydrated) {
+    if (fontError) console.error('[fonts] failed to load:', fontError);
+  }, [fontError]);
+
+  const fontsReady = fontsLoaded || !!fontError;
+
+  useEffect(() => {
+    if (fontsReady && hasHydrated) {
       SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, hasHydrated]);
+  }, [fontsReady, hasHydrated]);
 
-  if (!fontsLoaded || !hasHydrated) return null;
+  if (!fontsReady || !hasHydrated) return null;
 
   return (
     <>
