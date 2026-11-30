@@ -1,7 +1,7 @@
 import { icons } from "@/constants/icons";
 import { colors } from "@/constants/theme";
 import { dateKey, lastDays } from "@/lib/utils";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@react-native-vector-icons/ionicons";
 import clsx from "clsx";
 import dayjs from "dayjs";
 import { Text, View } from "react-native";

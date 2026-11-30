@@ -33,14 +33,56 @@
       [
         "expo-font",
         {
-          "fonts": [
-            "./assets/fonts/PlusJakartaSans-Bold.ttf",
-            "./assets/fonts/PlusJakartaSans-Medium.ttf",
-            "./assets/fonts/PlusJakartaSans-Regular.ttf",
-            "./assets/fonts/PlusJakartaSans-SemiBold.ttf",
-            "./assets/fonts/PlusJakartaSans-ExtraBold.ttf",
-            "./assets/fonts/PlusJakartaSans-Light.ttf"
-          ]
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "sans-light",
+                "fontDefinitions": [
+                  { "path": "./assets/fonts/PlusJakartaSans-Light.ttf", "weight": 300 }
+                ]
+              },
+              {
+                "fontFamily": "sans-regular",
+                "fontDefinitions": [
+                  { "path": "./assets/fonts/PlusJakartaSans-Regular.ttf", "weight": 400 }
+                ]
+              },
+              {
+                "fontFamily": "sans-medium",
+                "fontDefinitions": [
+                  { "path": "./assets/fonts/PlusJakartaSans-Medium.ttf", "weight": 500 }
+                ]
+              },
+              {
+                "fontFamily": "sans-semibold",
+                "fontDefinitions": [
+                  { "path": "./assets/fonts/PlusJakartaSans-SemiBold.ttf", "weight": 600 }
+                ]
+              },
+              {
+                "fontFamily": "sans-bold",
+                "fontDefinitions": [
+                  { "path": "./assets/fonts/PlusJakartaSans-Bold.ttf", "weight": 700 }
+                ]
+              },
+              {
+                "fontFamily": "sans-extrabold",
+                "fontDefinitions": [
+                  { "path": "./assets/fonts/PlusJakartaSans-ExtraBold.ttf", "weight": 800 }
+                ]
+              }
+            ]
+          },
+          "ios": {
+            "fonts": [
+              "./assets/fonts/PlusJakartaSans-Bold.ttf",
+              "./assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+              "./assets/fonts/PlusJakartaSans-Light.ttf",
+              "./assets/fonts/PlusJakartaSans-Medium.ttf",
+              "./assets/fonts/PlusJakartaSans-Regular.ttf",
+              "./assets/fonts/PlusJakartaSans-SemiBold.ttf"
+            ]
+          }
         }
       ],
       "expo-status-bar"

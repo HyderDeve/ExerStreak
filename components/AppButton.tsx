@@ -1,6 +1,6 @@
 import { icons } from "@/constants/icons";
 import type { IconKey } from "@/constants/icons";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@react-native-vector-icons/ionicons";
 import clsx from "clsx";
 import { Pressable, Text } from "react-native";
 

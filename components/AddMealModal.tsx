@@ -1,7 +1,7 @@
 import { icons } from "@/constants/icons";
 import { colors } from "@/constants/theme";
 import { useFoodStore } from "@/lib/foodStore";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@react-native-vector-icons/ionicons";
 import { useState } from "react";
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import AppButton from "./AppButton";

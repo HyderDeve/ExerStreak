@@ -3,7 +3,7 @@ import ProgressBar from "@/components/ProgressBar";
 import { icons } from "@/constants/icons";
 import { colors } from "@/constants/theme";
 import { useRoutineStore } from "@/lib/routineStore";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@react-native-vector-icons/ionicons";
 import { useRouter } from "expo-router";
 import { styled } from "nativewind";
 import { Pressable, Text, View } from "react-native";

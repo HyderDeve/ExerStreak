@@ -38,7 +38,7 @@ const Nutrition = () => {
             </View>
 
             <View className="mt-4 gap-3">
-              <AppButton label="Scan a meal" icon="scan" onPress={() => router.push("/icon-debug")} />
+              <AppButton label="Scan a meal" icon="scan" onPress={() => router.push("/food-scan")} />
               <AppButton label="Add manually" variant="secondary" onPress={() => setModalVisible(true)} />
             </View>
 
