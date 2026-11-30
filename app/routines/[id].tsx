@@ -30,7 +30,7 @@ const RoutineDetails = () => {
 
   return (
     <SafeAreaView className="screen px-6 pt-5">
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerClassName="pb-6">
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerClassName="pb-6 screen-body">
         <View className="flex-row items-center justify-between">
           <Pressable onPress={() => router.back()} className="back-row">
             <Ionicons name={icons.back} size={18} color={colors.foreground} />
@@ -70,7 +70,7 @@ const RoutineDetails = () => {
         ))}
       </ScrollView>
 
-      <View className="pb-2 pt-2">
+      <View className="pb-2 pt-2 screen-body">
         <AppButton
           label={complete ? "Back to today" : "Continue routine"}
           onPress={() => {

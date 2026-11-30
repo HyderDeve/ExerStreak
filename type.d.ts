@@ -23,6 +23,12 @@ declare global {
         done: boolean;
     }
 
+    interface StreakCardProps {
+        streak : int
+        completedDates : bool
+        todayDone : bool
+    }
+
     interface Routine {
         id: string;
         title: string;
@@ -98,6 +104,14 @@ declare global {
         setProfile: (profile: UserProfile) => void;
         clearProfile: () => void;
     }
+
+    interface ExerciseChecklistProps {
+        routines: Routine[];
+        onToggle: (routineId: string, exerciseId: string) => void;
+        header?: ReactElement;
+        footer?: ReactElement;
+    }
+    
 }
 
 export {};
