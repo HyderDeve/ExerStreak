@@ -1,8 +1,8 @@
 import { icons } from "@/constants/icons";
 import { colors } from "@/constants/theme";
 import { routineProgress } from "@/lib/utils";
-import Feather from "@react-native-vector-icons/ionicons";
-import Ionicons from "@react-native-vector-icons/ionicons";
+import Feather from "@/components/svg-icons";
+import Ionicons from "@/components/svg-icons";
 import { Pressable, Text, View } from "react-native";
 
 const RoutineCard = ({ routine, onPress }: RoutineCardProps) => {

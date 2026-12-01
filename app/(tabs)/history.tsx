@@ -2,7 +2,7 @@ import { icons } from "@/constants/icons";
 import { colors } from "@/constants/theme";
 import { useRoutineStore } from "@/lib/routineStore";
 import { computeStreak, longestStreak } from "@/lib/utils";
-import Ionicons from "@react-native-vector-icons/ionicons";
+import Ionicons from "@/components/svg-icons";
 import dayjs from "dayjs";
 import { styled } from "nativewind";
 import { FlatList, Text, View } from "react-native";

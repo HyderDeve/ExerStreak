@@ -1,6 +1,6 @@
 import { icons } from "@/constants/icons";
 import { colors } from "@/constants/theme";
-import Ionicons from "@react-native-vector-icons/ionicons";
+import Ionicons from "@/components/svg-icons";
 import { Text, View } from "react-native";
 
 const Logo = () => (

@@ -1,6 +1,6 @@
 import { icons } from "@/constants/icons";
 import { dateKey } from "@/lib/utils";
-import Ionicons from "@react-native-vector-icons/ionicons";
+import Ionicons from "@/components/svg-icons";
 import clsx from "clsx";
 import dayjs from "dayjs";
 import { Text, View } from "react-native";

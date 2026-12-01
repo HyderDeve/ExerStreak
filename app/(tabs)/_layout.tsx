@@ -1,7 +1,7 @@
 import { tabs } from "@/constants/data";
 import { colors, components } from '@/constants/theme';
 import { useProfile } from '@/lib/useProfile';
-import Ionicons from "@react-native-vector-icons/ionicons";
+import Ionicons from "@/components/svg-icons";
 import clsx from 'clsx';
 import { Redirect, Tabs } from 'expo-router';
 import { View } from 'react-native';

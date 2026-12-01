@@ -5,7 +5,7 @@ import { icons } from "@/constants/icons";
 import images from "@/constants/images";
 import { colors } from "@/constants/theme";
 import { useFoodStore } from "@/lib/foodStore";
-import Ionicons from "@react-native-vector-icons/ionicons";
+import Ionicons from "@/components/svg-icons";
 import { useRouter } from "expo-router";
 import { styled } from "nativewind";
 import { useState } from "react";

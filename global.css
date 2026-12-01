@@ -103,7 +103,7 @@
     @apply -mt-2 flex-row items-end justify-center gap-3;
 }
 @utility streak-count {
-    @apply text-7xl font-sans-extrabold leading-[80px] text-primary;
+    @apply text-5xl font-sans-extrabold text-primary;
 }
 @utility streak-unit {
     @apply pb-3 text-2xl font-sans-semibold text-foreground;

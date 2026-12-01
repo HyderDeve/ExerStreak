@@ -6,14 +6,12 @@
     "orientation": "portrait",
     "scheme": "exerstreak",
     "userInterfaceStyle": "light",
-    // "newArchEnabled": true,
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.example.exerstreak"
     },
     "android": {
       "package": "com.example.exerstreak",
-      // "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false
     },
     "web": {
@@ -38,37 +36,55 @@
               {
                 "fontFamily": "sans-light",
                 "fontDefinitions": [
-                  { "path": "./assets/fonts/PlusJakartaSans-Light.ttf", "weight": 300 }
+                  {
+                    "path": "./assets/fonts/PlusJakartaSans-Light.ttf",
+                    "weight": 300
+                  }
                 ]
               },
               {
                 "fontFamily": "sans-regular",
                 "fontDefinitions": [
-                  { "path": "./assets/fonts/PlusJakartaSans-Regular.ttf", "weight": 400 }
+                  {
+                    "path": "./assets/fonts/PlusJakartaSans-Regular.ttf",
+                    "weight": 400
+                  }
                 ]
               },
               {
                 "fontFamily": "sans-medium",
                 "fontDefinitions": [
-                  { "path": "./assets/fonts/PlusJakartaSans-Medium.ttf", "weight": 500 }
+                  {
+                    "path": "./assets/fonts/PlusJakartaSans-Medium.ttf",
+                    "weight": 500
+                  }
                 ]
               },
               {
                 "fontFamily": "sans-semibold",
                 "fontDefinitions": [
-                  { "path": "./assets/fonts/PlusJakartaSans-SemiBold.ttf", "weight": 600 }
+                  {
+                    "path": "./assets/fonts/PlusJakartaSans-SemiBold.ttf",
+                    "weight": 600
+                  }
                 ]
               },
               {
                 "fontFamily": "sans-bold",
                 "fontDefinitions": [
-                  { "path": "./assets/fonts/PlusJakartaSans-Bold.ttf", "weight": 700 }
+                  {
+                    "path": "./assets/fonts/PlusJakartaSans-Bold.ttf",
+                    "weight": 700
+                  }
                 ]
               },
               {
                 "fontFamily": "sans-extrabold",
                 "fontDefinitions": [
-                  { "path": "./assets/fonts/PlusJakartaSans-ExtraBold.ttf", "weight": 800 }
+                  {
+                    "path": "./assets/fonts/PlusJakartaSans-ExtraBold.ttf",
+                    "weight": 800
+                  }
                 ]
               }
             ]
@@ -90,6 +106,17 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "636526f1-af60-4fc6-ab0a-1f06cfbc0fdf"
+      }
+    },
+    "owner": "hyder-dev-natives-team"
   }
 }
