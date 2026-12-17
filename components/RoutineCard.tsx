@@ -1,7 +1,7 @@
 import { icons } from "@/constants/icons";
 import { colors } from "@/constants/theme";
 import { routineProgress } from "@/lib/utils";
-import Feather from "@react-native-vector-icons/ionicons";
+import Feather from "@react-native-vector-icons/feather";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { Pressable, Text, View } from "react-native";
 
@@ -24,7 +24,7 @@ const RoutineCard = ({ routine, onPress }: RoutineCardProps) => {
       {complete ? (
         <Text className="routine-status">Done</Text>
       ) : (
-        <Feather name="arrow-up-right-box" size={18} color={colors.primary} />
+        <Feather name="arrow-up-right" size={18} color={colors.primary} />
       )}
     </Pressable>
   );
