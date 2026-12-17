@@ -14,12 +14,9 @@ const RootLayoutContent = () => {
   const { hasHydrated } = useProfile();
   useDailyReset();
 
-  // Text fonts. Icon fonts (ionicons, feather) are NOT listed here on purpose: the
-  // @react-native-vector-icons packages bundle their .ttf files and register them through
-  // expo-font's native API the first time an icon renders — including in Expo Go, where
-  // nothing can be embedded in a native build. See metro.config.js: the icon packages are
-  // routed to the real react-native so their glyphs never pass through the NativeWind
-  // CSS-interop Text, which renders them blank on Android.
+  // Text fonts only. Icon fonts (Ionicons, Feather) are NOT listed here on purpose: the
+  // @react-native-vector-icons packages bundle their own .ttf files and register them through
+  // expo-font themselves, in Expo Go and in EAS builds alike.
   const [fontsLoaded, fontError] = useFonts({
     'sans-regular': require('../assets/fonts/PlusJakartaSans-Regular.ttf'),
     'sans-bold': require('../assets/fonts/PlusJakartaSans-Bold.ttf'),

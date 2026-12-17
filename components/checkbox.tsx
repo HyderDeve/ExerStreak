@@ -1,5 +1,5 @@
 import { icons } from "@/constants/icons";
-import Ionicons from "@/components/svg-icons";
+import Ionicons from "@react-native-vector-icons/ionicons";
 import clsx from "clsx";
 import { View } from "react-native";
 
