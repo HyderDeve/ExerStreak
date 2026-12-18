@@ -3,8 +3,8 @@
     "version": ">= 13.0.0"
   },
   "build": {
-    "development": {
-      "developmentClient": true,
+    "preview": {
+      "developmentClient": false,
       "distribution": "internal",
       "android": {
         "buildType": "apk"
@@ -13,19 +13,14 @@
         "simulator": true
       }
     },
-    "preview": {
-      "distribution": "internal",
-      "android": {
-        "buildType": "apk"
-      },
       "ios": {
         "simulator": true
       }
     },
     "production": {
       "autoIncrement": true
-    }
-  },
+    },
+
   "submit": {
     "production": {}
   }
