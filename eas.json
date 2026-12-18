@@ -13,14 +13,10 @@
         "simulator": true
       }
     },
-      "ios": {
-        "simulator": true
-      }
-    },
     "production": {
       "autoIncrement": true
-    },
-
+    }
+  },
   "submit": {
     "production": {}
   }
