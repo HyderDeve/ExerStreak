@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "exerstreak",
+    "name": "Exerstreak",
     "slug": "exerstreak",
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "exerstreak",
-    "icon" : "./assets/images/icon-2.png",
+    "icon" : "./assets/images/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
