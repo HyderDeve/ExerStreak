@@ -34,7 +34,7 @@ const FoodScan = () => {
 
   return (
     <SafeAreaView className="screen px-6 pt-5">
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerClassName="pb-6 screen-body">
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerClassName="pb-6">
         <View className="flex-row items-center justify-between">
           <Pressable onPress={() => router.back()} className="back-row">
             <Ionicons name={icons.back} size={18} color={colors.foreground} />
