@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "exerstreak",
-    "icon" : "./assets/images/icon-2.jpeg",
+    "icon" : "./assets/images/icon-2.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
