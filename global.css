@@ -16,7 +16,21 @@
     --color-accent: #ffdcc2;
     --color-border: #fce3cf;
     --color-success: #16a34a;
-    --color-destructive: #dc2626;
+    --color-destructive: #c81e1e;
+    --color-on-primary: #ffffff;
+
+    --color-dark-background: #101216;
+    --color-dark-foreground: #f5f6f8;
+    --color-dark-card: #1b1e25;
+    --color-dark-muted: #262a33;
+    --color-dark-muted-foreground: #a7adb8;
+    --color-dark-faint: #747d8c;
+    --color-dark-primary: #ff7a2f;
+    --color-dark-primary-soft: #9c4e25;
+    --color-dark-accent: #363b46;
+    --color-dark-border: #363b46;
+    --color-dark-success: #4ade80;
+    --color-dark-on-primary: #16110d;
 
     --font-sans: sans-regular;
     --font-sans-light: sans-light;
@@ -34,42 +48,42 @@
     @apply size-12 items-center justify-center rounded-full bg-transparent;
 }
 @utility tabs-active {
-    @apply bg-primary;
+    @apply bg-primary dark:bg-dark-primary;
 }
 
 /* ---------- Shared ---------- */
 @utility screen {
-    @apply flex-1 bg-background;
+    @apply flex-1 bg-background dark:bg-dark-background;
 }
 @utility screen-body {
     @apply grow px-6 pt-5;
 }
 @utility screen-title {
-    @apply text-3xl font-sans-bold tracking-tight text-foreground;
+    @apply text-3xl font-sans-bold tracking-tight text-foreground dark:text-dark-foreground;
 }
 @utility screen-subtitle {
-    @apply mt-1 text-sm font-sans-medium text-muted-foreground;
+    @apply mt-1 text-sm font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility back-row {
     @apply flex-row items-center gap-1;
 }
 @utility back-text {
-    @apply text-sm font-sans-medium text-foreground;
+    @apply text-sm font-sans-medium text-foreground dark:text-dark-foreground;
 }
 @utility pill {
-    @apply flex-row items-center gap-1 rounded-full bg-muted px-3 py-1.5;
+    @apply flex-row items-center gap-1 rounded-full bg-muted dark:bg-dark-muted px-3 py-1.5;
 }
 @utility pill-text {
-    @apply text-xs font-sans-semibold text-primary;
+    @apply text-xs font-sans-semibold text-primary dark:text-dark-primary;
 }
 @utility eyebrow {
-    @apply text-xs font-sans-semibold uppercase tracking-[1px] text-muted-foreground;
+    @apply text-xs font-sans-semibold uppercase tracking-[1px] text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility empty-state {
-    @apply py-4 text-sm font-sans-medium text-muted-foreground;
+    @apply py-4 text-sm font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility footer-note {
-    @apply mt-3 text-center text-xs font-sans-medium text-muted-foreground;
+    @apply mt-3 text-center text-xs font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 
 /* ---------- Home ---------- */
@@ -80,19 +94,19 @@
     @apply flex-row items-center gap-2;
 }
 @utility logo-text {
-    @apply text-xl font-sans-medium tracking-tight text-foreground;
+    @apply text-xl font-sans-medium tracking-tight text-foreground dark:text-dark-foreground;
 }
 @utility home-avatar {
-    @apply size-9 items-center justify-center overflow-hidden rounded-full bg-muted;
+    @apply size-9 items-center justify-center overflow-hidden rounded-full bg-muted dark:bg-dark-muted;
 }
 @utility home-avatar-text {
-    @apply text-sm font-sans-bold text-primary;
+    @apply text-sm font-sans-bold text-primary dark:text-dark-primary;
 }
 @utility home-date {
-    @apply mt-5 text-xs font-sans-medium uppercase text-muted-foreground;
+    @apply mt-5 text-xs font-sans-medium uppercase text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility home-title {
-    @apply mt-1 text-3xl font-sans-extrabold tracking-tight text-foreground;
+    @apply mt-1 text-3xl font-sans-extrabold tracking-tight text-foreground dark:text-dark-foreground;
 }
 
 /* ---------- Streak ---------- */
@@ -103,28 +117,28 @@
     @apply -mt-2 flex-row items-end justify-center gap-3;
 }
 @utility streak-count {
-    @apply text-5xl font-sans-extrabold text-primary;
+    @apply text-5xl font-sans-extrabold text-primary dark:text-dark-primary;
 }
 @utility streak-unit {
-    @apply pb-3 text-2xl font-sans-semibold text-foreground;
+    @apply pb-3 text-2xl font-sans-semibold text-foreground dark:text-dark-foreground;
 }
 @utility streak-headline {
-    @apply mt-4 text-lg font-sans-bold text-foreground;
+    @apply mt-4 text-lg font-sans-bold text-foreground dark:text-dark-foreground;
 }
 @utility streak-sub {
-    @apply mt-1 text-sm font-sans-medium text-muted-foreground;
+    @apply mt-1 text-sm font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility week-card {
-    @apply mt-6 rounded-3xl bg-muted p-4;
+    @apply mt-6 rounded-3xl bg-muted dark:bg-dark-muted p-4;
 }
 @utility week-head {
     @apply flex-row items-center justify-between;
 }
 @utility week-title {
-    @apply text-base font-sans-bold text-foreground;
+    @apply text-base font-sans-bold text-foreground dark:text-dark-foreground;
 }
 @utility week-range {
-    @apply text-xs font-sans-medium text-muted-foreground;
+    @apply text-xs font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility week-days {
     @apply mt-4 flex-row justify-between;
@@ -133,28 +147,28 @@
     @apply items-center gap-2;
 }
 @utility week-letter {
-    @apply text-xs font-sans-medium text-muted-foreground;
+    @apply text-xs font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility week-letter-today {
-    @apply font-sans-bold text-primary;
+    @apply font-sans-bold text-primary dark:text-dark-primary;
 }
 @utility week-dot {
-    @apply size-9 items-center justify-center rounded-full bg-accent/60;
+    @apply size-9 items-center justify-center rounded-full bg-accent dark:bg-dark-accent/60;
 }
 @utility week-dot-done {
-    @apply bg-primary;
+    @apply bg-primary dark:bg-dark-primary;
 }
 @utility week-dot-today {
-    @apply border-2 border-primary bg-background;
+    @apply border-2 border-primary dark:border-dark-primary bg-background dark:bg-dark-background;
 }
 @utility week-pip {
-    @apply size-1.5 rounded-full bg-primary-soft;
+    @apply size-1.5 rounded-full bg-primary-soft dark:bg-dark-primary-soft;
 }
 @utility week-pip-today {
-    @apply size-2 bg-primary;
+    @apply size-2 bg-primary dark:bg-dark-primary;
 }
 @utility week-caption {
-    @apply mt-4 text-center text-xs font-sans-medium text-muted-foreground;
+    @apply mt-4 text-center text-xs font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 
 /* ---------- Lists / routines ---------- */
@@ -162,78 +176,101 @@
     @apply mb-3 mt-2 flex-row items-center justify-between;
 }
 @utility list-title {
-    @apply text-xl font-sans-bold text-foreground;
+    @apply text-xl font-sans-bold text-foreground dark:text-dark-foreground;
 }
 @utility list-meta {
-    @apply text-xs font-sans-medium text-muted-foreground;
+    @apply text-xs font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility progress-track {
-    @apply h-1.5 overflow-hidden rounded-full bg-accent;
+    @apply h-1.5 overflow-hidden rounded-full bg-accent dark:bg-dark-accent;
 }
 @utility progress-fill {
-    @apply h-full rounded-full bg-primary;
+    @apply h-full rounded-full bg-primary dark:bg-dark-primary;
 }
 @utility routine-card {
-    @apply flex-row items-center gap-4 rounded-2xl border border-border bg-card p-4;
+    @apply flex-row items-center gap-4 rounded-2xl border border-border dark:border-dark-border bg-card dark:bg-dark-card p-4;
 }
 @utility routine-icon {
-    @apply size-11 items-center justify-center rounded-xl bg-muted;
+    @apply size-11 items-center justify-center rounded-xl bg-muted dark:bg-dark-muted;
 }
 @utility routine-copy {
     @apply min-w-0 flex-1;
 }
 @utility routine-title {
-    @apply text-base font-sans-bold text-foreground;
+    @apply text-base font-sans-bold text-foreground dark:text-dark-foreground;
 }
 @utility routine-meta {
-    @apply mt-0.5 text-xs font-sans-medium text-muted-foreground;
+    @apply mt-0.5 text-xs font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility routine-status {
-    @apply text-xs font-sans-bold text-primary;
+    @apply text-xs font-sans-bold text-primary dark:text-dark-primary;
 }
 
 /* ---------- Routine detail ---------- */
 @utility detail-title {
-    @apply mt-1 text-4xl font-sans-extrabold tracking-tight text-foreground;
+    @apply mt-1 text-4xl font-sans-extrabold tracking-tight text-foreground dark:text-dark-foreground;
 }
 @utility detail-copy {
-    @apply mt-2 text-sm font-sans-medium text-muted-foreground;
+    @apply mt-2 text-sm font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility detail-meta {
     @apply mt-2 flex-row items-center gap-1.5;
 }
 @utility detail-meta-text {
-    @apply text-xs font-sans-medium text-muted-foreground;
+    @apply text-xs font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility progress-card {
-    @apply mt-5 rounded-2xl bg-muted p-4;
+    @apply mt-5 rounded-2xl bg-muted dark:bg-dark-muted p-4;
 }
 @utility progress-card-row {
     @apply mb-3 flex-row items-center justify-between;
 }
 @utility progress-card-title {
-    @apply text-sm font-sans-bold text-primary;
+    @apply text-sm font-sans-bold text-primary dark:text-dark-primary;
 }
 @utility exercise-row {
-    @apply flex-row items-center gap-3 border-b border-border py-4;
+    @apply flex-row items-center gap-3 border-b border-border dark:border-dark-border py-4;
 }
 @utility exercise-copy {
     @apply min-w-0 flex-1;
 }
 @utility exercise-name {
-    @apply text-base font-sans-semibold text-foreground;
+    @apply text-base font-sans-semibold text-foreground dark:text-dark-foreground;
 }
 @utility exercise-hint {
-    @apply mt-0.5 text-xs font-sans-medium text-muted-foreground;
+    @apply mt-0.5 text-xs font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility exercise-time {
-    @apply text-sm font-sans-semibold text-foreground;
+    @apply text-sm font-sans-semibold text-foreground dark:text-dark-foreground;
 }
 @utility checkbox {
-    @apply size-6 items-center justify-center rounded-md border-2 border-primary-soft;
+    @apply size-6 items-center justify-center rounded-md border-2 border-primary-soft dark:border-dark-primary;
 }
 @utility checkbox-checked {
-    @apply border-primary bg-primary;
+    @apply border-primary dark:border-dark-primary bg-primary dark:bg-dark-primary;
+}
+
+/* ---------- Plaques / camera ---------- */
+@utility plaque-card {
+    @apply min-h-18 flex-row items-center gap-4 rounded-2xl border border-border dark:border-dark-border bg-card dark:bg-dark-card px-4 py-3.5;
+}
+@utility plaque-card-active {
+    @apply border-primary dark:border-dark-primary bg-muted dark:bg-dark-muted;
+}
+@utility plaque-add {
+    @apply h-13 flex-row items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-primary dark:border-dark-primary;
+}
+@utility camera-frame {
+    @apply relative my-4 min-h-90 flex-1 items-center justify-center overflow-hidden rounded-3xl bg-black;
+}
+@utility camera-ring {
+    @apply absolute size-64 rounded-full border-4 border-primary dark:border-dark-primary;
+}
+@utility camera-shutter {
+    @apply size-20 items-center justify-center self-center rounded-full border-4 border-border dark:border-dark-border bg-primary dark:bg-dark-primary;
+}
+@utility error-card {
+    @apply rounded-2xl border border-destructive bg-card dark:bg-dark-card p-4;
 }
 
 /* ---------- Forms / buttons ---------- */
@@ -241,131 +278,131 @@
     @apply gap-2;
 }
 @utility field-label {
-    @apply text-sm font-sans-semibold text-foreground;
+    @apply text-sm font-sans-semibold text-foreground dark:text-dark-foreground;
 }
 @utility field-box {
-    @apply h-14 flex-row items-center rounded-2xl border border-border bg-card px-4;
+    @apply h-14 flex-row items-center rounded-2xl border border-border dark:border-dark-border bg-card dark:bg-dark-card px-4;
 }
 @utility field-box-error {
     @apply border-destructive;
 }
 @utility field-input {
-    @apply flex-1 text-base font-sans-medium text-foreground;
+    @apply flex-1 text-base font-sans-medium text-foreground dark:text-dark-foreground;
 }
 @utility field-unit {
-    @apply ml-2 text-sm font-sans-medium text-muted-foreground;
+    @apply ml-2 text-sm font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility field-error {
     @apply text-xs font-sans-medium text-destructive;
 }
 @utility button {
-    @apply h-14 flex-row items-center justify-center gap-2 rounded-2xl bg-primary;
+    @apply h-14 flex-row items-center justify-center gap-2 rounded-2xl bg-primary dark:bg-dark-primary;
 }
 @utility button-disabled {
-    @apply bg-primary/45;
+    @apply bg-primary/45 dark:bg-dark-primary/45;
 }
 @utility button-danger {
     @apply bg-destructive;
 }
 @utility button-text {
-    @apply text-base font-sans-bold text-white;
+    @apply text-base font-sans-bold text-on-primary dark:text-dark-on-primary;
 }
 @utility button-secondary {
-    @apply h-12 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10;
+    @apply h-12 items-center justify-center rounded-2xl border border-primary/30 dark:border-dark-primary/30 bg-primary/10 dark:bg-dark-primary/10;
 }
 @utility button-secondary-text {
-    @apply text-sm font-sans-semibold text-primary;
+    @apply text-sm font-sans-semibold text-primary dark:text-dark-primary;
 }
 @utility seg-track {
-    @apply mt-2 flex-row rounded-xl bg-muted p-1;
+    @apply mt-2 flex-row rounded-xl bg-muted dark:bg-dark-muted p-1;
 }
 @utility seg-option {
     @apply h-7 flex-1 items-center justify-center rounded-lg;
 }
 @utility seg-option-active {
-    @apply bg-card;
+    @apply bg-card dark:bg-dark-card;
 }
 @utility seg-text {
-    @apply text-xs font-sans-medium text-muted-foreground;
+    @apply text-xs font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility seg-text-active {
-    @apply font-sans-bold text-primary;
+    @apply font-sans-bold text-primary dark:text-dark-primary;
 }
 @utility radio-grid {
     @apply flex-row flex-wrap justify-between gap-y-2;
 }
 @utility radio-card {
-    @apply h-12 w-[48.5%] flex-row items-center gap-2 rounded-xl border border-border bg-card px-3;
+    @apply h-12 w-[48.5%] flex-row items-center gap-2 rounded-xl border border-border dark:border-dark-border bg-card dark:bg-dark-card px-3;
 }
 @utility radio-card-active {
-    @apply border-primary bg-muted;
+    @apply border-primary dark:border-dark-primary bg-muted dark:bg-dark-muted;
 }
 @utility radio-dot {
-    @apply size-4 items-center justify-center rounded-full border border-primary-soft;
+    @apply size-4 items-center justify-center rounded-full border border-primary-soft dark:border-dark-primary;
 }
 @utility radio-dot-active {
-    @apply border-primary;
+    @apply border-primary dark:border-dark-primary;
 }
 @utility radio-dot-inner {
-    @apply size-2 rounded-full bg-primary;
+    @apply size-2 rounded-full bg-primary dark:bg-dark-primary;
 }
 @utility radio-text {
-    @apply text-xs font-sans-semibold text-foreground;
+    @apply text-xs font-sans-semibold text-foreground dark:text-dark-foreground;
 }
 
 /* ---------- Settings ---------- */
 @utility profile-card {
-    @apply mb-4 rounded-3xl border border-border bg-card p-5;
+    @apply mb-4 rounded-3xl border border-border dark:border-dark-border bg-card dark:bg-dark-card p-5;
 }
 @utility profile-avatar {
-    @apply size-16 items-center justify-center overflow-hidden rounded-full bg-muted;
+    @apply size-16 items-center justify-center overflow-hidden rounded-full bg-muted dark:bg-dark-muted;
 }
 @utility profile-name {
-    @apply text-lg font-sans-bold text-foreground;
+    @apply text-lg font-sans-bold text-foreground dark:text-dark-foreground;
 }
 @utility profile-email {
-    @apply text-sm font-sans-medium text-muted-foreground;
+    @apply text-sm font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility info-row {
     @apply flex-row items-center justify-between py-2;
 }
 @utility info-label {
-    @apply text-sm font-sans-medium text-muted-foreground;
+    @apply text-sm font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility info-value {
-    @apply text-sm font-sans-semibold text-foreground;
+    @apply text-sm font-sans-semibold text-foreground dark:text-dark-foreground;
 }
 
 /* ---------- Nutrition ---------- */
 @utility macro-card {
-    @apply rounded-2xl bg-muted p-4;
+    @apply rounded-2xl bg-muted dark:bg-dark-muted p-4;
 }
 @utility macro-kcal-row {
     @apply flex-row items-end justify-between;
 }
 @utility macro-kcal {
-    @apply text-4xl font-sans-extrabold text-foreground;
+    @apply text-4xl font-sans-extrabold text-foreground dark:text-dark-foreground;
 }
 @utility macro-kcal-unit {
-    @apply ml-1.5 text-sm font-sans-medium text-muted-foreground;
+    @apply ml-1.5 text-sm font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility macro-note {
-    @apply text-[11px] font-sans-medium text-primary;
+    @apply text-[11px] font-sans-medium text-primary dark:text-dark-primary;
 }
 @utility macro-row {
     @apply mt-4 flex-row justify-between;
 }
 @utility macro-value {
-    @apply text-2xl font-sans-extrabold text-foreground;
+    @apply text-2xl font-sans-extrabold text-foreground dark:text-dark-foreground;
 }
 @utility macro-label {
-    @apply text-xs font-sans-medium text-muted-foreground;
+    @apply text-xs font-sans-medium text-muted-foreground dark:text-dark-muted-foreground;
 }
 @utility meal-card {
-    @apply flex-row items-center gap-3 rounded-2xl border border-border bg-card p-4;
+    @apply flex-row items-center gap-3 rounded-2xl border border-border dark:border-dark-border bg-card dark:bg-dark-card p-4;
 }
 @utility scan-hero {
-    @apply mt-4 h-52 overflow-hidden rounded-3xl bg-muted;
+    @apply mt-4 h-52 overflow-hidden rounded-3xl bg-muted dark:bg-dark-muted;
 }
 @utility scan-badge {
     @apply flex-row items-center gap-1.5 rounded-full bg-black/60 px-3 py-1;
@@ -374,7 +411,7 @@
     @apply text-[11px] font-sans-medium text-white;
 }
 @utility serving-box {
-    @apply mt-4 flex-row items-center justify-between rounded-xl border border-border bg-card px-3 py-2.5;
+    @apply mt-4 flex-row items-center justify-between rounded-xl border border-border dark:border-dark-border bg-card dark:bg-dark-card px-3 py-2.5;
 }
 @utility nutrient-grid {
     @apply mt-3 flex-row justify-between;
@@ -385,16 +422,16 @@
     @apply flex-1 bg-black/50;
 }
 @utility modal-container {
-    @apply mt-auto max-h-[85%] rounded-t-3xl bg-background;
+    @apply mt-auto max-h-[85%] rounded-t-3xl bg-background dark:bg-dark-background;
 }
 @utility modal-header {
-    @apply flex-row items-center justify-between border-b border-border px-5 py-4;
+    @apply flex-row items-center justify-between border-b border-border dark:border-dark-border px-5 py-4;
 }
 @utility modal-title {
-    @apply text-xl font-sans-bold text-foreground;
+    @apply text-xl font-sans-bold text-foreground dark:text-dark-foreground;
 }
 @utility modal-close {
-    @apply size-8 items-center justify-center rounded-full bg-muted;
+    @apply size-8 items-center justify-center rounded-full bg-muted dark:bg-dark-muted;
 }
 @utility modal-body {
     @apply gap-5 p-5;

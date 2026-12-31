@@ -1,107 +1,161 @@
 import AppButton from "@/components/AppButton";
+import FormField from "@/components/FormField";
 import MacroSummary from "@/components/MacroSummary";
-import { SCAN_RESULT as R, SERVINGS } from "@/constants/data";
+import { SERVINGS } from "@/constants/data";
 import { icons } from "@/constants/icons";
-import images from "@/constants/images";
-import { colors } from "@/constants/theme";
 import { useFoodStore } from "@/lib/foodStore";
+import { parseMealScanResult } from "@/lib/MealScan";
+import { useTheme } from "@/lib/useTheme";
 import Ionicons from "@react-native-vector-icons/ionicons";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { styled } from "nativewind";
 import { useState } from "react";
-import { Image, Pressable, ScrollView, Text, View } from "react-native";
+import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView as RNSafeAreaView } from "react-native-safe-area-context";
 
 const SafeAreaView = styled(RNSafeAreaView);
 
+const numberValue = (value: string) => {
+  const parsed = Number.parseFloat(value);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+};
+
+const parseResult = (value?: string): MealScanResult | null => {
+  if (!value) return null;
+  try {
+    return parseMealScanResult(JSON.parse(value));
+  } catch {
+    return null;
+  }
+};
+
 const FoodScan = () => {
   const router = useRouter();
-  const addEntry = useFoodStore((s) => s.addEntry);
+  const { colors } = useTheme();
+  const params = useLocalSearchParams<{ imageUri?: string; result?: string }>();
+  const initial = parseResult(params.result);
+  const addEntry = useFoodStore((state) => state.addEntry);
   const [servingIndex, setServingIndex] = useState(1);
+  const [name, setName] = useState(initial?.name ?? "");
+  const [kcal, setKcal] = useState(initial?.kcal.toString() ?? "");
+  const [protein, setProtein] = useState(initial?.protein.toString() ?? "");
+  const [carbs, setCarbs] = useState(initial?.carbs.toString() ?? "");
+  const [fat, setFat] = useState(initial?.fat.toString() ?? "");
+
+  const goBack = () => {
+    if (router.canGoBack()) router.back();
+    else router.replace("/(tabs)/nutrition");
+  };
+
+  if (!initial) {
+    return (
+      <SafeAreaView className="screen justify-center px-6">
+        <Text className="screen-title">No scan result</Text>
+        <Text className="screen-subtitle mb-6">Take a meal photo before opening this screen.</Text>
+        <AppButton label="Back to nutrition" onPress={() => router.replace("/(tabs)/nutrition")} />
+      </SafeAreaView>
+    );
+  }
+
   const serving = SERVINGS[servingIndex];
-  const f = serving.factor;
+  const valid = name.trim().length > 0 && numberValue(kcal) > 0;
+
+  const adjustServing = () => {
+    const nextIndex = (servingIndex + 1) % SERVINGS.length;
+    const ratio = SERVINGS[nextIndex].factor / serving.factor;
+    const scaled = (value: string) => (Math.round(numberValue(value) * ratio * 10) / 10).toString();
+    setKcal(scaled(kcal));
+    setProtein(scaled(protein));
+    setCarbs(scaled(carbs));
+    setFat(scaled(fat));
+    setServingIndex(nextIndex);
+  };
 
   const handleAdd = () => {
-    addEntry({
-      name: R.title,
-      kcal: R.kcal * f,
-      protein: R.protein * f,
-      carbs: R.carbs * f,
-      fat: R.fat * f,
-    });
-    router.back();
+    if (!valid) return;
+    addEntry({ name: name.trim(), kcal: numberValue(kcal), protein: numberValue(protein), carbs: numberValue(carbs), fat: numberValue(fat) });
+    router.replace("/(tabs)/nutrition");
   };
+
+  const extras = [
+    { label: "Fiber", value: initial.fiber, unit: "g" },
+    { label: "Sugars", value: initial.sugars, unit: "g" },
+    { label: "Sodium", value: initial.sodium, unit: "mg" },
+    { label: "Sat. fat", value: initial.saturatedFat, unit: "g" },
+  ];
 
   return (
     <SafeAreaView className="screen px-6 pt-5">
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerClassName="pb-6">
-        <View className="flex-row items-center justify-between">
-          <Pressable onPress={() => router.back()} className="back-row">
-            <Ionicons name={icons.back} size={18} color={colors.foreground} />
-            <Text className="back-text">Back</Text>
-          </Pressable>
-          <Text className="routine-title">Food scan</Text>
-          <Ionicons name={icons.more} size={20} color={colors.foreground} />
-        </View>
+      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1">
+        <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerClassName="pb-6">
+          <View className="flex-row items-center justify-between">
+            <Pressable onPress={goBack} className="back-row" accessibilityRole="button">
+              <Ionicons name={icons.back} size={18} color={colors.foreground} />
+              <Text className="back-text">Back</Text>
+            </Pressable>
+            <Text className="routine-title">Food scan</Text>
+            <Pressable onPress={() => router.push("/meal-camera")} accessibilityRole="button">
+              <Text className="routine-status">Retake</Text>
+            </Pressable>
+          </View>
 
-        <View className="scan-hero">
-          <Image source={images.sampleMeal} style={{ width: "100%", height: "100%" }} resizeMode="cover" />
-          <View className="absolute inset-x-0 bottom-3 items-center">
-            <View className="scan-badge">
-              <Ionicons name={icons.check} size={12} color="#fff" />
-              <Text className="scan-badge-text">Scan complete</Text>
+          <View className="scan-hero">
+            <Image source={{ uri: params.imageUri }} style={{ width: "100%", height: "100%" }} resizeMode="cover" />
+            <View className="absolute inset-x-0 bottom-3 items-center">
+              <View className="scan-badge">
+                <Ionicons name={icons.check} size={12} color="#fff" />
+                <Text className="scan-badge-text">Analysis complete · review before saving</Text>
+              </View>
             </View>
           </View>
-        </View>
 
-        <View className="mt-4 flex-row items-start justify-between">
-          <View className="flex-1">
-            <Text className="list-title">{R.title}</Text>
-            <Text className="routine-meta">{R.subtitle}</Text>
+          <View className="mt-4">
+            <Text className="list-title">Your meal</Text>
+            <Text className="routine-meta">{initial.description || "Review the estimate and adjust anything that looks different."}</Text>
           </View>
-          <View className="routine-icon size-9">
-            <Ionicons name={icons.scan} size={18} color={colors.primary} />
-          </View>
-        </View>
 
-        <Pressable className="serving-box" onPress={() => setServingIndex((i) => (i + 1) % SERVINGS.length)}>
-          <View>
-            <Text className="list-meta">Serving amount</Text>
-            <Text className="info-value">{serving.label}</Text>
-          </View>
-          <View className="flex-row items-center gap-1">
-            <Text className="routine-status">Adjust</Text>
-            <Ionicons name={icons.down} size={14} color={colors.primary} />
-          </View>
-        </Pressable>
+          <View className="mt-4 gap-3">
+            <FormField label="Meal name" value={name} onChangeText={setName} autoCapitalize="sentences" maxLength={120} />
+            <Pressable className="serving-box mt-0" onPress={adjustServing} accessibilityRole="button" accessibilityLabel="Adjust serving amount">
+              <View className="flex-1 pr-3">
+                <Text className="list-meta">Serving amount</Text>
+                <Text className="info-value">{serving.label}</Text>
+                <Text className="routine-meta" numberOfLines={1}>Base estimate: {initial.serving}</Text>
+              </View>
+              <View className="flex-row items-center gap-1">
+                <Text className="routine-status">Adjust</Text>
+                <Ionicons name={icons.down} size={14} color={colors.primary} />
+              </View>
+            </Pressable>
 
-        <View className="mt-3">
-          <MacroSummary
-            kcal={R.kcal * f}
-            protein={R.protein * f}
-            carbs={R.carbs * f}
-            fat={R.fat * f}
-            note="Estimated from scan"
-          />
-        </View>
+            <MacroSummary kcal={numberValue(kcal)} protein={numberValue(protein)} carbs={numberValue(carbs)} fat={numberValue(fat)} note="Estimated from scan" />
 
-        <Text className="field-label mt-5">Additional nutrients</Text>
-        <View className="nutrient-grid">
-          {R.extras.map((e) => (
-            <View key={e.label}>
-              <Text className="list-meta">{e.label}</Text>
-              <Text className="info-value">{Math.round(e.value * f)} {e.unit}</Text>
+            <FormField label="Calories" value={kcal} onChangeText={setKcal} unit="kcal" keyboardType="decimal-pad" />
+            <View className="row-gap">
+              <FormField label="Protein" value={protein} onChangeText={setProtein} unit="g" keyboardType="decimal-pad" />
+              <FormField label="Carbs" value={carbs} onChangeText={setCarbs} unit="g" keyboardType="decimal-pad" />
+              <FormField label="Fat" value={fat} onChangeText={setFat} unit="g" keyboardType="decimal-pad" />
             </View>
-          ))}
-        </View>
-        <Text className="list-meta mt-4 leading-4">
-          Scan estimates may vary with portions and ingredients. Review your meal before adding it.
-        </Text>
-      </ScrollView>
+          </View>
 
-      <View className="pb-2 pt-2 screen-body">
-        <AppButton label="Add to food log" icon="add" onPress={handleAdd} />
-      </View>
+          <Text className="field-label mt-5">Additional nutrients</Text>
+          <View className="nutrient-grid">
+            {extras.map((extra) => (
+              <View key={extra.label}>
+                <Text className="list-meta">{extra.label}</Text>
+                <Text className="info-value">{Math.round(extra.value * serving.factor)} {extra.unit}</Text>
+              </View>
+            ))}
+          </View>
+          <Text className="list-meta mt-4 leading-4">
+            Scan estimates may vary with portions and ingredients. Review your meal before adding it.
+          </Text>
+        </ScrollView>
+
+        <View className="pb-2 pt-2">
+          <AppButton label="Add to food log" icon="add" onPress={handleAdd} disabled={!valid} />
+        </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 };

@@ -1,4 +1,5 @@
 import { icons } from "@/constants/icons";
+import { useTheme } from "@/lib/useTheme";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { styled } from "nativewind";
 import type { ReactNode } from "react";
@@ -9,7 +10,9 @@ const SafeAreaView = styled(RNSafeAreaView);
 
 type Props = { title: string; subtitle: string; children: ReactNode; footer?: ReactNode };
 
-const AuthShell = ({ title, subtitle, children, footer }: Props) => (
+const AuthShell = ({ title, subtitle, children, footer }: Props) => {
+  const { colors } = useTheme();
+  return (
   <SafeAreaView className="auth-safe-area">
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} className="auth-screen">
       <ScrollView className="auth-scroll" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
@@ -17,7 +20,7 @@ const AuthShell = ({ title, subtitle, children, footer }: Props) => (
           <View className="auth-brand-block">
             <View className="auth-logo-wrap">
               <View className="auth-logo-mark">
-                <Ionicons name={icons.pulse} size={28} color="#fff" />
+                <Ionicons name={icons.pulse} size={28} color={colors.onPrimary} />
               </View>
               <View>
                 <Text className="auth-wordmark">exerstreak</Text>
@@ -37,6 +40,7 @@ const AuthShell = ({ title, subtitle, children, footer }: Props) => (
       </ScrollView>
     </KeyboardAvoidingView>
   </SafeAreaView>
-);
+  );
+};
 
 export default AuthShell;

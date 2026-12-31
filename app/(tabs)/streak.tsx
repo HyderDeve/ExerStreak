@@ -25,7 +25,7 @@ const Streak = () => {
 
   const streak = computeStreak(completedDates);
   const doneCount = routines.filter((r) => routineProgress(r).complete).length;
-  const todayDone = doneCount === routines.length;
+  const todayDone = routines.length > 0 && doneCount === routines.length;
 
   return (
     <SafeAreaView className="screen">

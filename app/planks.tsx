@@ -3,8 +3,8 @@ import ExerciseRow from "@/components/ExerciseRow";
 import ListHeading from "@/components/ListHeading";
 import ProgressBar from "@/components/ProgressBar";
 import { icons } from "@/constants/icons";
-import { colors } from "@/constants/theme";
 import { useRoutineStore } from "@/lib/routineStore";
+import { useTheme } from "@/lib/useTheme";
 import { computeStreak, routineProgress } from "@/lib/utils";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { Redirect, useRouter } from "expo-router";
@@ -18,6 +18,7 @@ const PLANKS_ID = "planks";
 
 const Planks = () => {
   const router = useRouter();
+  const { colors } = useTheme();
 
   const routine = useRoutineStore((s) => s.routines.find((r) => r.id === PLANKS_ID));
   const completedDates = useRoutineStore((s) => s.completedDates);
@@ -54,7 +55,7 @@ const Planks = () => {
         <View className="progress-card">
           <View className="progress-card-row">
             <Text className="progress-card-title">{done} of {total} complete</Text>
-            <Text className="list-meta text-primary">{total - done} to go</Text>
+            <Text className="list-meta text-primary dark:text-dark-primary">{total - done} to go</Text>
           </View>
           <ProgressBar value={ratio} />
         </View>

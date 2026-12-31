@@ -1,6 +1,6 @@
 import { icons } from "@/constants/icons";
-import { colors } from "@/constants/theme";
 import { useFoodStore } from "@/lib/foodStore";
+import { useTheme } from "@/lib/useTheme";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { useState } from "react";
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, View } from "react-native";
@@ -15,6 +15,7 @@ const num = (v: string) => {
 };
 
 const AddMealModal = ({ visible, onClose }: Props) => {
+  const { colors } = useTheme();
   const addEntry = useFoodStore((s) => s.addEntry);
   const [name, setName] = useState("");
   const [kcal, setKcal] = useState("");

@@ -1,50 +1,120 @@
-import { ROUTINES, SEED_COMPLETED_DATES } from "@/constants/data";
-import { dateKey } from "@/lib/utils";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { DEFAULT_ROUTINE_IDS, ROUTINES } from "@/constants/data";
+import { dateKey, routineProgress } from "@/lib/utils";
 import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 
-/** Keep `completedDates` in sync: today is in the list only while every routine is done. */
+const cloneRoutine = (routine: Routine): Routine => ({
+  ...routine,
+  exercises: routine.exercises.map((exercise) => ({ ...exercise })),
+});
+
 const syncToday = (routines: Routine[], dates: string[]) => {
-    const today = dateKey();
-    const allDone = routines.every((r) => r.exercises.every((e) => e.done));
-    const rest = dates.filter((d) => d !== today);
-    return allDone ? [...rest, today] : rest;
+  const today = dateKey();
+  const allDone = routines.length > 0 && routines.every((routine) => routineProgress(routine).complete);
+  const rest = dates.filter((date) => date !== today);
+  return allDone ? [...rest, today] : rest;
 };
 
-export const useRoutineStore = create<RoutineStore>((set) => ({
-    routines: ROUTINES,
-    completedDates: syncToday(ROUTINES, SEED_COMPLETED_DATES),
-    lastActiveDate: dateKey(),
+const resetRoutine = (routine: Routine): Routine => ({
+  ...routine,
+  done: false,
+  exercises: routine.exercises.map((exercise) => ({ ...exercise, done: false })),
+});
 
-    /** When the local date has changed, clear every done flag. Prior `completedDates` are preserved. */
-    resetIfNewDay: () =>
+export const useRoutineStore = create<RoutineStore>()(
+  persist(
+    (set) => ({
+      routines: DEFAULT_ROUTINE_IDS.map((id) => cloneRoutine(ROUTINES.find((routine) => routine.id === id)!)),
+      customRoutines: [],
+      completedDates: [],
+      lastActiveDate: dateKey(),
+      hasHydrated: false,
+
+      resetIfNewDay: () =>
         set((state) => {
-            if (state.lastActiveDate === dateKey()) return state;
-            const routines = state.routines.map((r) => ({
-                ...r,
-                exercises: r.exercises.map((e) => ({ ...e, done: false })),
-            }));
-            return { routines, lastActiveDate: dateKey(), completedDates: syncToday(routines, state.completedDates) };
+          if (state.lastActiveDate === dateKey()) return state;
+          const routines = state.routines.map(resetRoutine);
+          return {
+            routines,
+            lastActiveDate: dateKey(),
+            completedDates: syncToday(routines, state.completedDates),
+          };
         }),
 
-    toggleExercise: (routineId, exerciseId) =>
+      setSelectedRoutineIds: (selectedIds) =>
         set((state) => {
-            const routines = state.routines.map((r) =>
-                r.id !== routineId
-                    ? r
-                    : { ...r, exercises: r.exercises.map((e) => (e.id === exerciseId ? { ...e, done: !e.done } : e)) },
-            );
-            return { routines, completedDates: syncToday(routines, state.completedDates) };
+          const available = [...ROUTINES, ...state.customRoutines];
+          const routines = selectedIds
+            .map((id) => state.routines.find((routine) => routine.id === id) ?? available.find((routine) => routine.id === id))
+            .filter((routine): routine is Routine => !!routine)
+            .map(cloneRoutine);
+          return { routines, completedDates: syncToday(routines, state.completedDates) };
         }),
 
-    completeNext: (routineId) =>
+      addCustomRoutine: (routine) =>
+        set((state) => ({ customRoutines: [...state.customRoutines, cloneRoutine(routine)] })),
+
+      setRoutineDone: (routineId, done) =>
         set((state) => {
-            const routines = state.routines.map((r) => {
-                if (r.id !== routineId) return r;
-                const next = r.exercises.find((e) => !e.done);
-                return next
-                    ? { ...r, exercises: r.exercises.map((e) => (e.id === next.id ? { ...e, done: true } : e)) }
-                    : r;
-            });
-            return { routines, completedDates: syncToday(routines, state.completedDates) };
+          const routines = state.routines.map((routine) =>
+            routine.id !== routineId
+              ? routine
+              : {
+                  ...routine,
+                  done,
+                  exercises: routine.exercises.map((exercise) => ({ ...exercise, done })),
+                },
+          );
+          return { routines, completedDates: syncToday(routines, state.completedDates) };
         }),
-}));
+
+      toggleExercise: (routineId, exerciseId) =>
+        set((state) => {
+          const routines = state.routines.map((routine) =>
+            routine.id !== routineId
+              ? routine
+              : {
+                  ...routine,
+                  exercises: routine.exercises.map((exercise) =>
+                    exercise.id === exerciseId ? { ...exercise, done: !exercise.done } : exercise,
+                  ),
+                },
+          );
+          return { routines, completedDates: syncToday(routines, state.completedDates) };
+        }),
+
+      completeNext: (routineId) =>
+        set((state) => {
+          const routines = state.routines.map((routine) => {
+            if (routine.id !== routineId) return routine;
+            if (routine.exercises.length === 0) return { ...routine, done: true };
+            const next = routine.exercises.find((exercise) => !exercise.done);
+            return next
+              ? {
+                  ...routine,
+                  exercises: routine.exercises.map((exercise) =>
+                    exercise.id === next.id ? { ...exercise, done: true } : exercise,
+                  ),
+                }
+              : routine;
+          });
+          return { routines, completedDates: syncToday(routines, state.completedDates) };
+        }),
+    }),
+    {
+      name: "exerstreak-routines",
+      storage: createJSONStorage(() => AsyncStorage),
+      partialize: (state) => ({
+        routines: state.routines,
+        customRoutines: state.customRoutines,
+        completedDates: state.completedDates,
+        lastActiveDate: state.lastActiveDate,
+      }),
+      skipHydration: typeof window === "undefined",
+      onRehydrateStorage: () => () => {
+        useRoutineStore.setState({ hasHydrated: true });
+      },
+    },
+  ),
+);

@@ -1,8 +1,8 @@
 import ExerciseChecklist from "@/components/ExerciseChecklist";
 import ProgressBar from "@/components/ProgressBar";
 import { icons } from "@/constants/icons";
-import { colors } from "@/constants/theme";
 import { useRoutineStore } from "@/lib/routineStore";
+import { useTheme } from "@/lib/useTheme";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { useRouter } from "expo-router";
 import { styled } from "nativewind";
@@ -13,6 +13,7 @@ const SafeAreaView = styled(RNSafeAreaView);
 
 const Exercises = () => {
   const router = useRouter();
+  const { colors } = useTheme();
   const routines = useRoutineStore((s) => s.routines);
   const toggleExercise = useRoutineStore((s) => s.toggleExercise);
 
