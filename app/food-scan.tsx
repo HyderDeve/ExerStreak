@@ -89,13 +89,14 @@ const FoodScan = () => {
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1">
         <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerClassName="pb-6">
           <View className="flex-row items-center justify-between">
-            <Pressable onPress={goBack} className="back-row" accessibilityRole="button">
-              <Ionicons name={icons.back} size={18} color={colors.foreground} />
-              <Text className="back-text">Back</Text>
+            <Pressable onPress={goBack} hitSlop={10} className="back-row p-1" accessibilityRole="button" accessibilityLabel="Go back">
+              <Ionicons name={icons.back} size={20} color={colors.foreground} />
             </Pressable>
+
             <Text className="routine-title">Food scan</Text>
-            <Pressable onPress={() => router.push("/meal-camera")} accessibilityRole="button">
-              <Text className="routine-status">Retake</Text>
+
+            <Pressable onPress={() => router.push("/meal-camera")} hitSlop={10} className="p-1" accessibilityRole="button" accessibilityLabel="Retake photo">
+              <Ionicons name={icons.camera} size={20} color={colors.foreground} />
             </Pressable>
           </View>
 
