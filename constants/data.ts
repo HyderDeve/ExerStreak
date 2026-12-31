@@ -39,11 +39,7 @@ export const ROUTINES: Routine[] = [
     minutes: 5,
     icon: icons.timer,
     exercises: [
-      { id: "p1", name: "Forearm plank", hint: "Brace your core", duration: "30 sec", done: false },
-      { id: "p2", name: "High plank", hint: "Keep a straight line", duration: "30 sec", done: false },
-      { id: "p3", name: "Side plank · left", hint: "Stack your hips and feet", duration: "30 sec", done: false },
-      { id: "p4", name: "Side plank · right", hint: "Keep your hips lifted", duration: "30 sec", done: false },
-      { id: "p5", name: "Forearm plank hold", hint: "A steady finish", duration: "60 sec", done: false },
+      { id: "p1", name: "Forearm plank", hint: "Brace your core", duration: "30 sec", done: false }
     ],
   },
   {
