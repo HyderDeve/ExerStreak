@@ -1,24 +1,29 @@
 import { tabs } from "@/constants/data";
-import { colors, components } from '@/constants/theme';
-import { useProfile } from '@/lib/useProfile';
+import { components } from "@/constants/theme";
+import { useProfile } from "@/lib/useProfile";
+import { useTheme } from "@/lib/useTheme";
 import Ionicons from "@react-native-vector-icons/ionicons";
-import clsx from 'clsx';
-import { Redirect, Tabs } from 'expo-router';
-import { View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import clsx from "clsx";
+import { Redirect, Tabs } from "expo-router";
+import { View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const tabBar = components.tabBar;
 
-const TabIcon = ({ focused, icon }: TabIconProps) => (
-  <View className="tabs-icon">
-    <View className={clsx('tabs-pill', focused && 'tabs-active')}>
-      <Ionicons name={icon} size={22} color={focused ? '#ffffff' : colors.mutedForeground} />
+const TabIcon = ({ focused, icon }: TabIconProps) => {
+  const { colors } = useTheme();
+  return (
+    <View className="tabs-icon">
+      <View className={clsx("tabs-pill", focused && "tabs-active")}>
+        <Ionicons name={icon} size={22} color={focused ? colors.onPrimary : colors.mutedForeground} />
+      </View>
     </View>
-  </View>
-);
+  );
+};
 
 const TabLayout = () => {
   const { onboarded } = useProfile();
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
 
   if (!onboarded) return <Redirect href="/onboarding" />;
@@ -29,9 +34,8 @@ const TabLayout = () => {
         headerShown: false,
         tabBarShowLabel: false,
         sceneStyle: { backgroundColor: colors.background },
-        // Floating pill-shaped tab bar
         tabBarStyle: {
-          position: 'absolute',
+          position: "absolute",
           bottom: Math.max(insets.bottom, tabBar.horizontalInset),
           height: tabBar.height,
           marginHorizontal: tabBar.horizontalInset,
@@ -48,7 +52,7 @@ const TabLayout = () => {
         tabBarIconStyle: {
           width: tabBar.iconFrame,
           height: tabBar.iconFrame,
-          alignItems: 'center',
+          alignItems: "center",
         },
       }}
     >

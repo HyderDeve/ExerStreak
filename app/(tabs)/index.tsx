@@ -1,4 +1,4 @@
-import "@/global.css";
+import Avatar from "@/components/Avatar";
 import ListHeading from "@/components/ListHeading";
 import Logo from "@/components/logo";
 import ProgressBar from "@/components/ProgressBar";
@@ -6,7 +6,7 @@ import RoutineCard from "@/components/RoutineCard";
 import { DAILY_TAGLINE } from "@/constants/data";
 import { useRoutineStore } from "@/lib/routineStore";
 import { useProfile } from "@/lib/useProfile";
-import { formatLongDate, initialOf, routineProgress } from "@/lib/utils";
+import { computeStreak, formatLongDate, routineProgress } from "@/lib/utils";
 import { useRouter } from "expo-router";
 import { styled } from "nativewind";
 import { FlatList, Text, View } from "react-native";
@@ -16,14 +16,16 @@ const SafeAreaView = styled(RNSafeAreaView);
 
 const Today = () => {
   const router = useRouter();
-  const { displayName } = useProfile();
-  const routines = useRoutineStore((s) => s.routines);
-
-  const doneCount = routines.filter((r) => routineProgress(r).complete).length;
+  const { profile, displayName } = useProfile();
+  const routines = useRoutineStore((state) => state.routines);
+  const completedDates = useRoutineStore((state) => state.completedDates);
+  const setRoutineDone = useRoutineStore((state) => state.setRoutineDone);
+  const doneCount = routines.filter((routine) => routineProgress(routine).complete).length;
+  const streak = computeStreak(completedDates);
 
   return (
     <SafeAreaView className="screen">
-      <View className="screen-body flex-1 w-full max-w-140 self-center">
+      <View className="screen-body w-full max-w-140 flex-1 self-center">
         <FlatList
           data={routines}
           keyExtractor={(item) => item.id}
@@ -34,15 +36,14 @@ const Today = () => {
             <RoutineCard
               routine={item}
               onPress={() => router.push({ pathname: "/routines/[id]", params: { id: item.id } })}
+              onToggle={(done) => setRoutineDone(item.id, done)}
             />
           )}
           ListHeaderComponent={
             <>
               <View className="home-header">
                 <Logo />
-                <View className="home-avatar">
-                  <Text className="home-avatar-text">{initialOf(displayName)}</Text>
-                </View>
+                <Avatar name={displayName} uri={profile?.avatarUri} onPress={() => router.push("/(tabs)/settings")} />
               </View>
 
               <Text className="home-date">{formatLongDate()}</Text>
@@ -56,7 +57,14 @@ const Today = () => {
               </View>
             </>
           }
-          ListFooterComponent={<Text className="footer-note mt-6">• Small steps. Stronger habits.</Text>}
+          ListFooterComponent={
+            <View className="mt-6">
+              <Text className="text-center text-lg font-sans-extrabold text-primary dark:text-dark-primary">
+                {streak} {streak === 1 ? "day" : "days"} streak
+              </Text>
+              <Text className="footer-note">• Small steps. Stronger habits.</Text>
+            </View>
+          }
         />
       </View>
     </SafeAreaView>

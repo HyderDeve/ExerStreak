@@ -3,8 +3,8 @@ import ExerciseRow from "@/components/ExerciseRow";
 import ListHeading from "@/components/ListHeading";
 import ProgressBar from "@/components/ProgressBar";
 import { icons } from "@/constants/icons";
-import { colors } from "@/constants/theme";
 import { useRoutineStore } from "@/lib/routineStore";
+import { useTheme } from "@/lib/useTheme";
 import { computeStreak, routineProgress } from "@/lib/utils";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
@@ -17,6 +17,7 @@ const SafeAreaView = styled(RNSafeAreaView);
 const RoutineDetails = () => {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const { colors } = useTheme();
 
   const routine = useRoutineStore((s) => s.routines.find((r) => r.id === id));
   const completedDates = useRoutineStore((s) => s.completedDates);
@@ -47,32 +48,43 @@ const RoutineDetails = () => {
         <Text className="detail-copy">{routine.description}</Text>
         <View className="detail-meta">
           <Ionicons name={icons.timer} size={13} color={colors.mutedForeground} />
-          <Text className="detail-meta-text">{routine.minutes} min with rests · {total} exercises</Text>
+          <Text className="detail-meta-text">
+            {total ? `${routine.minutes} min with rests · ${total} exercises` : `${routine.minutes} min · Flexible plaque`}
+          </Text>
         </View>
 
         <View className="progress-card">
           <View className="progress-card-row">
-            <Text className="progress-card-title">{done} of {total} complete</Text>
-            <Text className="list-meta text-primary">{total - done} to go</Text>
+            <Text className="progress-card-title">{total ? `${done} of ${total} complete` : complete ? "Plaque complete" : "Flexible routine"}</Text>
+            <Text className="list-meta text-primary dark:text-dark-primary">{total ? `${total - done} to go` : complete ? "Done" : "No checklist"}</Text>
           </View>
           <ProgressBar value={ratio} />
         </View>
 
-        <View className="mt-6">
-          <ListHeading title="Your exercises" meta="Check off as you go" />
-        </View>
-        {routine.exercises.map((exercise) => (
-          <ExerciseRow
-            key={exercise.id}
-            exercise={exercise}
-            onPress={() => toggleExercise(routine.id, exercise.id)}
-          />
-        ))}
+        {total ? (
+          <>
+            <View className="mt-6">
+              <ListHeading title="Your exercises" meta="Check off as you go" />
+            </View>
+            {routine.exercises.map((exercise) => (
+              <ExerciseRow
+                key={exercise.id}
+                exercise={exercise}
+                onPress={() => toggleExercise(routine.id, exercise.id)}
+              />
+            ))}
+          </>
+        ) : (
+          <View className="progress-card">
+            <Text className="progress-card-title">No exercise checklist</Text>
+            <Text className="detail-copy">Complete this activity your own way, then mark the plaque done.</Text>
+          </View>
+        )}
       </ScrollView>
 
       <View className="pb-2 pt-2 screen-body">
         <AppButton
-          label={complete ? "Back to today" : "Continue routine"}
+          label={complete ? "Back to today" : total ? "Continue routine" : "Mark plaque done"}
           onPress={() => {
             if (complete) {
               router.back();
@@ -82,7 +94,7 @@ const RoutineDetails = () => {
           }}
         />
         <Text className="footer-note">
-          {complete ? "Routine complete. Nice work." : `Complete all ${total} to finish today’s last routine.`}
+          {complete ? "Routine complete. Nice work." : total ? `Complete all ${total} to finish this routine.` : "No checklist needed. Mark it done when you finish."}
         </Text>
       </View>
     </SafeAreaView>

@@ -6,8 +6,9 @@ import { AppState } from "react-native";
  * Resets routine progress when the local date changes — on launch, when the app
  * returns to the foreground, and while it stays open across midnight.
  */
-export const useDailyReset = () => {
+export const useDailyReset = (enabled: boolean) => {
     useEffect(() => {
+        if (!enabled) return;
         const { resetIfNewDay } = useRoutineStore.getState();
         resetIfNewDay();
 
@@ -21,5 +22,5 @@ export const useDailyReset = () => {
             clearInterval(interval);
             sub.remove();
         };
-    }, []);
+    }, [enabled]);
 };

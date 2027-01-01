@@ -5,15 +5,19 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "scheme": "exerstreak",
-    "icon" : "./assets/images/icon.png",
-    "userInterfaceStyle": "light",
+    "icon": "./assets/images/icon-2.png",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.example.exerstreak"
     },
     "android": {
       "package": "com.example.exerstreak",
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#000000"
+      }
     },
     "web": {
       "output": "static"
@@ -25,7 +29,7 @@
         {
           "backgroundColor": "#fff6ee",
           "dark": {
-            "backgroundColor": "#fff6ee"
+            "backgroundColor": "#101216"
           }
         }
       ],
@@ -100,6 +104,20 @@
               "./assets/fonts/PlusJakartaSans-SemiBold.ttf"
             ]
           }
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Exerstreak to use your camera to estimate meal nutrition.",
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Exerstreak to use photos for your avatar and meal scans."
         }
       ],
       "expo-status-bar"

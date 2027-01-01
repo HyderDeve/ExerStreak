@@ -1,5 +1,6 @@
 import { icons } from "@/constants/icons";
 import { dateKey } from "@/lib/utils";
+import { useTheme } from "@/lib/useTheme";
 import Ionicons from "@react-native-vector-icons/ionicons";
 import clsx from "clsx";
 import dayjs from "dayjs";
@@ -8,6 +9,7 @@ import { Text, View } from "react-native";
 const LETTERS = ["M", "T", "W", "T", "F", "S", "S"];
 
 const WeekStrip = ({ completedDates, todayDone }: WeekStripProps) => {
+  const { colors } = useTheme();
   const today = dayjs();
   const monday = today.subtract((today.day() + 6) % 7, "day");
   const days = Array.from({ length: 7 }, (_, i) => monday.add(i, "day"));
@@ -32,7 +34,7 @@ const WeekStrip = ({ completedDates, todayDone }: WeekStripProps) => {
               <Text className={clsx("week-letter", isToday && "week-letter-today")}>{LETTERS[i]}</Text>
               <View className={clsx("week-dot", done && "week-dot-done", inProgress && "week-dot-today")}>
                 {done ? (
-                  <Ionicons name={icons.check} size={18} color="#fff" />
+                  <Ionicons name={icons.check} size={18} color={colors.onPrimary} />
                 ) : (
                   <View className={clsx("week-pip", inProgress && "week-pip-today")} />
                 )}
