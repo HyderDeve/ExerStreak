@@ -110,7 +110,8 @@
         "expo-camera",
         {
           "cameraPermission": "Allow Exerstreak to use your camera to estimate meal nutrition.",
-          "recordAudioAndroid": false
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": false
         }
       ],
       [
